@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "cli": "nx",
+  "id": "feature",
+  "title": "Generate a Polaris feature module",
+  "description": "Scaffolds a new feature module for API (NestJS) or UI (React)",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Feature name in kebab-case (e.g. user, product-catalog)",
+      "$default": { "$source": "argv", "index": 0 },
+      "x-prompt": "Feature name (kebab-case)?"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["api", "ui"],
+      "description": "Whether to scaffold an API or UI feature",
+      "x-prompt": {
+        "message": "Feature type?",
+        "type": "list",
+        "items": [
+          { "value": "api", "label": "API — NestJS (controller, service, repository, dto, exception)" },
+          { "value": "ui",  "label": "UI — React (component, hook, service, styles, spec)" }
+        ]
+      }
+    },
+    "dry": {
+      "type": "boolean",
+      "description": "Preview changes without writing files",
+      "default": false,
+      "alias": "d"
+    }
+  },
+  "required": ["name", "type"]
+}

@@ -1,0 +1,9 @@
+// @polaris/generated — edit with caution
+
+/** Thrown by <%= className %>Service when a <%= name %> entity cannot be found. */
+export class <%= className %>NotFoundException extends Error {
+  constructor(id: string) {
+    super(`<%= className %> with id "${id}" was not found`);
+    this.name = '<%= className %>NotFoundException';
+  }
+}

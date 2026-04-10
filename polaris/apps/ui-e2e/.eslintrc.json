@@ -1,0 +1,11 @@
+{
+  "extends": ["../../.eslintrc.json", "plugin:cypress/recommended"],
+  "ignorePatterns": ["!**/*"],
+  "overrides": [
+    {
+      "files": ["*.ts", "*.js"],
+      "parserOptions": { "project": ["apps/ui-e2e/tsconfig.json"] },
+      "rules": {}
+    }
+  ]
+}

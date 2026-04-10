@@ -1,0 +1,71 @@
+// @polaris/generated — edit with caution
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  NotFoundException,
+  Param,
+  Post,
+  Put,
+} from '@nestjs/common';
+
+import { PolarisLogger } from '@polaris/nest/utils';
+
+import { Create<%= className %>Request, Update<%= className %>Request } from './<%= fileName %>.dto';
+import { <%= className %>NotFoundException } from './<%= fileName %>.exception';
+import { <%= className %>Service } from './<%= fileName %>.service';
+
+@Controller('<%= fileName %>s')
+export class <%= className %>Controller {
+  constructor(
+    private readonly _<%= propertyName %>Service: <%= className %>Service,
+    private readonly _logger: PolarisLogger,
+  ) {
+    this._logger.setContext(<%= className %>Controller.name);
+  }
+
+  @Get()
+  findAll() {
+    this._logger.log('Fetching all <%= name %>s');
+    return this._<%= propertyName %>Service.findAll();
+  }
+
+  @Get(':id')
+  async findOne(@Param('id') id: string) {
+    try {
+      return await this._<%= propertyName %>Service.findById(id);
+    } catch (err) {
+      if (err instanceof <%= className %>NotFoundException) throw new NotFoundException(err.message);
+      throw err;
+    }
+  }
+
+  @Post()
+  create(@Body() body: Create<%= className %>Request) {
+    return this._<%= propertyName %>Service.create(body);
+  }
+
+  @Put(':id')
+  async update(@Param('id') id: string, @Body() body: Update<%= className %>Request) {
+    try {
+      return await this._<%= propertyName %>Service.update(id, body);
+    } catch (err) {
+      if (err instanceof <%= className %>NotFoundException) throw new NotFoundException(err.message);
+      throw err;
+    }
+  }
+
+  @Delete(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async remove(@Param('id') id: string) {
+    try {
+      await this._<%= propertyName %>Service.remove(id);
+    } catch (err) {
+      if (err instanceof <%= className %>NotFoundException) throw new NotFoundException(err.message);
+      throw err;
+    }
+  }
+}

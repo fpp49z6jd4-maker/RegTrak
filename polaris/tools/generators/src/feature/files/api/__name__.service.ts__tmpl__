@@ -1,0 +1,45 @@
+// @polaris/generated — edit with caution
+import { Injectable } from '@nestjs/common';
+
+import { PolarisLogger } from '@polaris/nest/utils';
+
+import { Create<%= className %>Request, Update<%= className %>Request } from './<%= fileName %>.dto';
+import { <%= className %>NotFoundException } from './<%= fileName %>.exception';
+import { <%= className %>Repository } from './<%= fileName %>.repository';
+
+@Injectable()
+export class <%= className %>Service {
+  constructor(
+    private readonly _<%= propertyName %>Repository: <%= className %>Repository,
+    private readonly _logger: PolarisLogger,
+  ) {
+    this._logger.setContext(<%= className %>Service.name);
+  }
+
+  async findAll() {
+    this._logger.log('Retrieving all <%= name %>s');
+    return this._<%= propertyName %>Repository.findAll();
+  }
+
+  async findById(id: string) {
+    const entity = await this._<%= propertyName %>Repository.findById(id);
+    if (!entity) throw new <%= className %>NotFoundException(id);
+    return entity;
+  }
+
+  async create(data: Create<%= className %>Request) {
+    this._logger.log('Creating <%= name %>');
+    return this._<%= propertyName %>Repository.create(data);
+  }
+
+  async update(id: string, data: Update<%= className %>Request) {
+    await this.findById(id); // validates existence
+    return this._<%= propertyName %>Repository.update(id, data);
+  }
+
+  async remove(id: string): Promise<void> {
+    await this.findById(id); // validates existence
+    await this._<%= propertyName %>Repository.delete(id);
+    this._logger.log(`Deleted <%= name %> ${id}`);
+  }
+}

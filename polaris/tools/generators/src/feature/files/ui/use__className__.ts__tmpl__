@@ -1,0 +1,15 @@
+// @polaris/generated — edit with caution
+import { useState } from 'react';
+
+export interface Use<%= className %>Result {
+  // TODO: Define return type
+}
+
+/**
+ * Hook encapsulating <%= name %> state and business logic.
+ */
+export function use<%= className %>(): Use<%= className %>Result {
+  // TODO: Implement
+
+  return {};
+}

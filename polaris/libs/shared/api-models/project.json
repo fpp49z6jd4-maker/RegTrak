@@ -1,0 +1,31 @@
+{
+  "name": "shared-api-models",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/shared/api-models/src",
+  "projectType": "library",
+  "tags": ["scope:shared", "type:util"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/shared/api-models",
+        "main": "libs/shared/api-models/src/index.ts",
+        "tsConfig": "libs/shared/api-models/tsconfig.lib.json"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": { "lintFilePatterns": ["libs/shared/api-models/**/*.ts"] }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/libs/shared/api-models"],
+      "options": {
+        "jestConfig": "libs/shared/api-models/jest.config.ts",
+        "passWithNoTests": true
+      }
+    }
+  }
+}

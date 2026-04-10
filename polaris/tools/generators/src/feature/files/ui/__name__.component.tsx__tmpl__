@@ -1,0 +1,17 @@
+// @polaris/generated — edit with caution
+import React from 'react';
+
+import styles from './<%= fileName %>.module.scss';
+
+export interface <%= className %>Props {
+  // TODO: Define component props
+}
+
+export const <%= className %>: React.FC<<%= className %>Props> = (_props) => {
+  return (
+    <div className={styles['container']}>
+      <h2><%= className %></h2>
+      {/* TODO: Implement component */}
+    </div>
+  );
+};

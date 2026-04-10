@@ -1,0 +1,11 @@
+// @polaris/generated — edit with caution
+import { render, screen } from '@testing-library/react';
+
+import { <%= className %> } from './<%= fileName %>.component';
+
+describe('<%= className %>', () => {
+  it('renders without crashing', () => {
+    render(<<%= className %> />);
+    expect(screen.getByText('<%= className %>')).toBeTruthy();
+  });
+});

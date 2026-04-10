@@ -1,0 +1,11 @@
+{
+  "extends": ["../../../../.eslintrc.json"],
+  "ignorePatterns": ["!**/*"],
+  "overrides": [
+    {
+      "files": ["*.ts", "*.tsx"],
+      "parserOptions": { "project": ["libs/shared/ui/tsconfig.*?.json"] },
+      "rules": {}
+    }
+  ]
+}

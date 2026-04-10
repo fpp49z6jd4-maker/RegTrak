@@ -1,0 +1,26 @@
+{
+  "name": "ui-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/ui-e2e/src",
+  "projectType": "application",
+  "tags": ["scope:ui"],
+  "implicitDependencies": ["ui"],
+  "targets": {
+    "e2e": {
+      "executor": "@nx/cypress:cypress",
+      "options": {
+        "cypressConfig": "apps/ui-e2e/cypress.config.ts",
+        "devServerTarget": "ui:serve",
+        "testingType": "e2e"
+      },
+      "configurations": {
+        "production": { "devServerTarget": "ui:serve:production" }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": { "lintFilePatterns": ["apps/ui-e2e/**/*.{ts,js}"] }
+    }
+  }
+}

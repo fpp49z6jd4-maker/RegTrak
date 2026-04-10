@@ -1,0 +1,60 @@
+// @polaris/generated — edit with caution
+import type { ApiConfig } from '@polaris/types';
+
+const DEFAULT_CONFIG: ApiConfig = {
+  baseUrl: '/api',
+  timeout: 30_000,
+};
+
+export class <%= className %>Service {
+  private readonly _baseUrl: string;
+  private readonly _timeout: number;
+
+  constructor(config: Partial<ApiConfig> = {}) {
+    this._baseUrl = config.baseUrl ?? DEFAULT_CONFIG.baseUrl;
+    this._timeout = config.timeout ?? DEFAULT_CONFIG.timeout;
+  }
+
+  async findAll(): Promise<unknown[]> {
+    return (await this._request('GET', '/<%= fileName %>s')) as unknown[];
+  }
+
+  async findById(id: string): Promise<unknown> {
+    return this._request('GET', `/<%= fileName %>s/${id}`);
+  }
+
+  async create(data: Record<string, unknown>): Promise<unknown> {
+    return this._request('POST', '/<%= fileName %>s', data);
+  }
+
+  async update(id: string, data: Record<string, unknown>): Promise<unknown> {
+    return this._request('PUT', `/<%= fileName %>s/${id}`, data);
+  }
+
+  async remove(id: string): Promise<void> {
+    await this._request('DELETE', `/<%= fileName %>s/${id}`);
+  }
+
+  private async _request(method: string, path: string, body?: unknown): Promise<unknown> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), this._timeout);
+
+    try {
+      const response = await fetch(`${this._baseUrl}${path}`, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: body !== undefined ? JSON.stringify(body) : undefined,
+        signal: controller.signal,
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      }
+
+      if (response.status === 204) return undefined;
+      return response.json() as Promise<unknown>;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+}

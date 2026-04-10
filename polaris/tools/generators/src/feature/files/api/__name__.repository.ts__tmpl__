@@ -1,0 +1,39 @@
+// @polaris/generated — edit with caution
+import { Injectable } from '@nestjs/common';
+
+// TODO: Replace in-memory store with your ORM/database client (TypeORM, Prisma, Mongoose…)
+@Injectable()
+export class <%= className %>Repository {
+  private readonly _store = new Map<string, Record<string, unknown>>();
+
+  async findAll(): Promise<Record<string, unknown>[]> {
+    return [...this._store.values()];
+  }
+
+  async findById(id: string): Promise<Record<string, unknown> | null> {
+    return this._store.get(id) ?? null;
+  }
+
+  async create(data: Record<string, unknown>): Promise<Record<string, unknown>> {
+    const entity = {
+      id: crypto.randomUUID(),
+      ...data,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+    this._store.set(entity['id'] as string, entity);
+    return entity;
+  }
+
+  async update(id: string, data: Record<string, unknown>): Promise<Record<string, unknown>> {
+    const existing = this._store.get(id);
+    if (!existing) throw new Error(`Entity ${id} not found`);
+    const updated = { ...existing, ...data, updatedAt: new Date().toISOString() };
+    this._store.set(id, updated);
+    return updated;
+  }
+
+  async delete(id: string): Promise<void> {
+    this._store.delete(id);
+  }
+}

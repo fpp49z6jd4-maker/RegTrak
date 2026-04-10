@@ -1,0 +1,6 @@
+{
+  "name": "@polaris/generators",
+  "version": "0.0.1",
+  "description": "NX generators for the Polaris monorepo",
+  "generators": "./src/generators.json"
+}

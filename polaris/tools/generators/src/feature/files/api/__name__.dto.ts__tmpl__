@@ -1,0 +1,25 @@
+// @polaris/generated — edit with caution
+import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
+
+export class Create<%= className %>Request {
+  @IsString()
+  @IsNotEmpty()
+  name!: string;
+
+  // TODO: Add more fields as needed
+}
+
+export class Update<%= className %>Request {
+  @IsString()
+  @IsOptional()
+  name?: string;
+
+  // TODO: Add more fields as needed
+}
+
+export class <%= className %>Response {
+  id!: string;
+  name!: string;
+  createdAt!: string;
+  updatedAt!: string;
+}

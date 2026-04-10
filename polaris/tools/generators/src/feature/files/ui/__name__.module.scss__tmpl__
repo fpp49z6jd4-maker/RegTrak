@@ -1,0 +1,5 @@
+/* @polaris/generated — edit with caution */
+
+.container {
+  padding: 1rem;
+}

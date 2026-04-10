@@ -1,0 +1,13 @@
+// @polaris/generated — edit with caution
+import { Module } from '@nestjs/common';
+
+import { <%= className %>Controller } from './<%= fileName %>.controller';
+import { <%= className %>Repository } from './<%= fileName %>.repository';
+import { <%= className %>Service } from './<%= fileName %>.service';
+
+@Module({
+  controllers: [<%= className %>Controller],
+  providers: [<%= className %>Service, <%= className %>Repository],
+  exports: [<%= className %>Service],
+})
+export class <%= className %>Module {}
